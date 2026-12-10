@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- INSTAGRAM: paste your profile address between the quotes below, e.g. https://www.instagram.com/breachwatchau
+     The "Follow us on Instagram" links appear on the site automatically once this is filled in. -->
+<meta name="bw-instagram" content="">
+<title>Breach Watch Australia</title>
+<meta name="description" content="Every Australian organisation hacked, breached or held to ransom in the past 12 months, checked every 4 hours. Plus a calm family guide to staying safe after a data breach.">
+<meta property="og:title" content="Breach Watch Australia">
+<meta property="og:description" content="Every Australian organisation hacked, breached or held to ransom in the past 12 months, plus a family guide to staying safe.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d5dbe0">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a newsroom tracker, serious with one wry touch
+   IDEA a control-room incident board for the country
+   PICTURE 12 months of incidents, one square each, stacked by month
+   COLOUR steel panel, black ink, white, alarm red for confirmed breaches
+   TYPE Archivo: wide heavy display, normal width text, condensed figures
+   LAYOUT finding and figures across the top, the full-width incident board beneath; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1113);--steel:light-dark(#d5dbe0,#16191c);--ink:light-dark(#0b0c0d,#eef1f3);--mute:light-dark(#4a535a,#9ca6ad);--line:light-dark(#bfc7cd,#2c3237);--soft:light-dark(#eef1f3,#1c2024);--red:light-dark(#e8251a,#ff4d40);--ok:light-dark(#1d7a3a,#4cc274)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;font-stretch:100%;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.05;letter-spacing:-.02em;font-weight:800;font-stretch:110%;margin:0 0 8px;text-wrap:balance}
+h3{font-size:19px;line-height:1.2;font-weight:750;margin:0 0 12px}
+.lead{font-size:17px;color:var(--mute);max-width:62ch;margin:0 0 28px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.num{font-stretch:62%;font-weight:850;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:.9}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--steel);padding-bottom:clamp(24px,3vw,40px)}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.brand{font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.02em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:12px;background:var(--red);display:inline-block}
+.links{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-top:28px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.02;letter-spacing:-.025em;font-weight:850;font-stretch:112%;margin:0;text-wrap:balance}
+h1 .n{font-stretch:62%;font-weight:900;font-size:1.25em;letter-spacing:-.03em}
+.sum{font-size:17px;margin:14px 0 0;max-width:56ch}
+.checked{font-size:14px;color:var(--mute);margin-top:10px;display:flex;align-items:center;gap:8px}
+.live{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none}
+@media (prefers-reduced-motion:no-preference){.live{animation:pulse 2s ease-out infinite}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.fig1{border-top:2px solid var(--ink);padding-top:8px}
+.fig1 .num{font-size:clamp(44px,6vw,64px);display:block}
+.fig1 span:last-child{font-size:14px;color:var(--mute);display:block;margin-top:4px;line-height:1.3}
+.fig1.alarm .num{color:var(--red)}
+.board{margin-top:clamp(24px,3vw,36px);background:var(--bg);border:2px solid var(--ink);padding:16px 16px 10px}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline;margin-bottom:8px}
+.bhead h3{margin:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;display:inline-block}
+.sw.c{background:var(--red)}.sw.cl{border:2px solid var(--red)}.sw.iv{background:var(--mute)}.sw.dn{border:2px solid var(--mute)}
+.fig{position:relative;min-height:280px}
+@media(min-width:900px){.fig{min-height:200px}}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.tip{position:absolute;z-index:3;pointer-events:none;background:var(--bg);border:1px solid var(--ink);padding:8px 10px;font-size:14px;line-height:1.35;max-width:240px;box-shadow:4px 4px 0 color-mix(in srgb,var(--ink) 18%,transparent)}
+.tip b{display:block}
+.hint{font-size:13px;color:var(--mute);margin:6px 0 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top band" id="top">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top"><i></i>Breach Watch</a>
+      <div class="links"><a href="#top">Tracker</a><a href="#list">All incidents</a><a href="#family">Family safety guide</a><a href="#contact">Contact</a><a class="ig-link" href="#contact" hidden target="_blank" rel="noopener">Instagram</a></div>
+    </nav>
+    <div data-view="home">
+    <div class="hero">
+      <div>
+        <h1><span class="n" id="h-n">—</span> Australian organisations were hacked, breached or held to ransom in the past year</h1>
+        <p class="sum" id="h-sum">Loading the latest incidents…</p>
+        <p class="checked"><span class="live"></span><span id="h-checked">Checked for new incidents every 4 hours</span></p>
+      </div>
+      <div class="figs">
+        <div class="fig1"><span class="num" id="f-people">—</span><span>people or records exposed, where a figure was published</span></div>
+        <div class="fig1 alarm"><span class="num" id="f-30">—</span><span>incidents disclosed in the last 30 days</span></div>
+        <div class="fig1"><span class="num" id="f-days">—</span><span>days since the last new breach was reported</span></div>
+        <div class="fig1"><span class="num" id="f-ransom">—</span><span>ransomware and extortion attacks</span></div>
+      </div>
+    </div>
+    <div class="board">
+      <div class="bhead">
+        <h3>Every incident, month by month</h3>
+        <div class="key"><span><i class="sw c"></i>Confirmed</span><span><i class="sw cl"></i>Claimed by hackers</span><span><i class="sw iv"></i>Investigating</span><span><i class="sw dn"></i>Denied</span></div>
+      </div>
+      <div class="fig" id="board"><svg id="bsvg" role="img" aria-label="Incidents per month, one square each"></svg><div class="tip" id="tip" hidden></div></div>
+      <p class="hint">Each square is one organisation. Tap or point at one to see who.</p>
+    </div>
+    </div>
+    <div data-view="family" hidden>
+      <div class="fhero">
+        <div>
+          <h1>A breach is a reason to be careful, not to panic</h1>
+          <p class="sum">A plain-English guide for everyday Australians and families: what leaked data really means, what to do first, how to keep kids safe online, and who to call.</p>
+          <div class="jump"><a href="#family-calm">Don't panic</a><a href="#family-plan">Family plan</a><a href="#family-kids">Keeping kids safe</a><a href="#family-quiz">Scam or legit?</a><a href="#family-help">Who to call</a></div>
+          <div class="three">
+            <h3>If you only do three things</h3>
+            <ol>
+              <li><span><b>Turn on two-step login for your email.</b> It protects every account that sends a reset link there.</span></li>
+              <li><span><b>Agree a family code word</b> in person, for anyone who asks for money by text or phone.</span></li>
+              <li><span><b>Never share a code from a text message</b> with anyone who contacts you, whoever they say they are.</span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="ladder" id="family-ladder">
+          <h3>What was leaked, and what to do</h3>
+          <div class="lrow"><span class="lv l1" aria-label="Low concern"><i></i><i></i><i></i></span><div><b>Name and email</b><span>Expect more phishing emails that use your name. Don't click links in unexpected emails.</span></div></div>
+          <div class="lrow"><span class="lv l1" aria-label="Low concern"><i></i><i></i><i></i></span><div><b>Phone number</b><span>Expect scam calls and texts. Don't trust caller ID: hang up and call back on an official number.</span></div></div>
+          <div class="lrow"><span class="lv l2" aria-label="Medium concern"><i></i><i></i><i></i></span><div><b>Date of birth, home address</b><span>Used to make scams sound real. Never "confirm your details" to someone who contacted you.</span></div></div>
+          <div class="lrow"><span class="lv l2" aria-label="Medium concern"><i></i><i></i><i></i></span><div><b>Loyalty or account number</b><span>Change the password, turn on two-step login and check your points or balance.</span></div></div>
+          <div class="lrow"><span class="lv l3" aria-label="High concern"><i></i><i></i><i></i></span><div><b>Password</b><span>Change it now on that site and everywhere you reused it. Turn on two-step login.</span></div></div>
+          <div class="lrow"><span class="lv l3" aria-label="High concern"><i></i><i></i><i></i></span><div><b>Bank or card details</b><span>Call your bank, cancel the card and watch your statements for a few months.</span></div></div>
+          <div class="lrow"><span class="lv l3" aria-label="High concern"><i></i><i></i><i></i></span><div><b>Licence, passport or Medicare number</b><span>Replace the document, ask for a free credit ban and call IDCARE on 1800 595 160.</span></div></div>
+          <div class="lrow"><span class="lv l3" aria-label="High concern"><i></i><i></i><i></i></span><div><b>Health information</b><span>Never pay anyone threatening to publish it. Report it at cyber.gov.au or to police on 131 444.</span></div></div>
+          <p class="lkey"><span class="lv l1"><i></i><i></i><i></i></span> Be alert <span class="lv l2"><i></i><i></i><i></i></span> Take a few steps <span class="lv l3"><i></i><i></i><i></i></span> Act today</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main data-view="home">
+
+<style>
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 48px}
+.panel{border-top:2px solid var(--ink);padding-top:14px}
+.panel p{font-size:15px;color:var(--mute);margin:-6px 0 16px}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;font-size:15px}
+.bar b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar span{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.track{grid-column:1/-1;height:8px;background:var(--soft)}
+.track i{display:block;height:100%;background:var(--ink)}
+.bar.lead1 .track i{background:var(--red)}
+</style>
+<section class="band" id="trends">
+  <div class="wrap">
+    <h2 id="t-title">Hacking and ransomware drive most incidents</h2>
+    <p class="lead">A single breach can expose millions of people, which is why loyalty programs, patient systems and the suppliers behind them are prime targets.</p>
+    <div class="cols">
+      <div class="panel"><h3>Biggest exposures</h3><p>People or records affected, where published</p><div class="bars" id="b-big"></div></div>
+      <div class="panel"><h3>How they got in</h3><p>Incidents by attack type</p><div class="bars" id="b-type"></div></div>
+      <div class="panel"><h3>Who's getting hit</h3><p>Incidents by sector</p><div class="bars" id="b-sector"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ice{background:var(--ink);color:var(--bg)}
+.ice .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px 56px;align-items:center}
+.ice .num{font-size:clamp(84px,14vw,150px);color:var(--red);display:block}
+.ice h2{color:var(--bg)}
+.ice p{font-size:17px;max-width:52ch;color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.ice table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.ice th,.ice td{padding:10px 4px;border-bottom:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink));text-align:right;font-variant-numeric:tabular-nums}
+.ice th:first-child,.ice td:first-child{text-align:left}
+.ice th{font-weight:600;font-size:14px;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.ice td.up{color:var(--red);font-weight:700}
+@media(max-width:760px){.ice .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ice" id="iceberg">
+  <div class="wrap grid">
+    <div><span class="num" id="o-n">—</span><h2>breach reports went to the privacy regulator in six months</h2></div>
+    <div>
+      <p>From January to June 2026, organisations sent that many notifications to the Office of the Australian Information Commissioner (OAIC). Most are never named in public, so the incidents on this site are only the ones we know about.</p>
+      <div style="overflow-x:auto"><table><thead><tr><th>OAIC count</th><th>Jul–Dec 2025</th><th>Jan–Jun 2026</th></tr></thead><tbody id="o-rows"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.claims{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;border:2px solid var(--red);padding:20px clamp(16px,3vw,28px);max-width:1240px;margin:0 auto}
+.claims .tag{border:2px solid var(--red);color:var(--red);font-weight:800;font-size:14px;padding:3px 9px;height:fit-content;white-space:nowrap}
+.claims h3{margin:0 0 6px}
+.claims p{margin:0;font-size:16px;max-width:75ch}
+@media(max-width:600px){.claims{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="claims" style="padding-bottom:0">
+  <div class="claims">
+    <span class="tag">Claimed</span>
+    <div>
+      <h3>A note on hackers' claims</h3>
+      <p>Some entries come from ransomware or hacking groups posting on their own leak sites or criminal forums. Where the organisation hasn't confirmed it, the entry is marked <b>Claimed</b>. Criminals sometimes exaggerate, recycle old data or invent breaches to pressure victims into paying, so treat these as allegations, not facts. An organisation listed as Claimed may not have been breached at all. If it later confirms or denies the claim, we update its entry.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.teaser{background:var(--steel);margin-top:clamp(28px,4vw,64px)}
+.teaser .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
+.teaser ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.teaser li{position:relative;padding-left:22px;font-size:16px}
+.teaser li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:3px;background:var(--red)}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:22px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;text-decoration:none;padding:14px 22px;min-height:48px}
+.cta:hover{background:var(--red);color:#fff}
+@media(max-width:760px){.teaser .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band teaser" id="safe">
+  <div class="wrap grid">
+    <div>
+      <h2>Worried your details were leaked?</h2>
+      <p class="lead" style="color:var(--ink);margin-bottom:0">Our family safety guide explains what each kind of leaked data means, how to stay calm, how to keep kids safe online, and who to call.</p>
+      <a class="cta" href="#family">Read the family safety guide →</a>
+    </div>
+    <ul>
+      <li><b>Expect scams that mention the company.</b> The breach is step one; the scam message is step two.</li>
+      <li><b>Never give a code from a text message</b> to anyone who contacts you.</li>
+      <li><b>Hang up and call back</b> on an official number. Nothing real needs you to act in minutes.</li>
+      <li><b>Agree a family code word</b> to beat "Hi Mum" scams.</li>
+    </ul>
+  </div>
+</section>
+
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 14px}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:0;flex:1 1 200px}
+.tools input:focus,.tools select:focus,.chips button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.count{font-size:14px;color:var(--mute);margin:0 0 6px}
+.tbl{overflow-x:auto;border-top:2px solid var(--ink)}
+table.inc{width:100%;border-collapse:collapse;font-size:15px}
+.inc th{text-align:left;font-size:14px;font-weight:700;color:var(--mute);padding:10px 12px 8px 0;border-bottom:1px solid var(--line)}
+.inc td{padding:14px 12px 14px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.inc .d{white-space:nowrap;color:var(--mute);font-variant-numeric:tabular-nums}
+.inc .o b{font-size:17px;font-weight:750;display:block}
+.inc .o span{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.inc .t small{display:block;color:var(--mute);font-size:13px}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;white-space:nowrap}
+.st.confirmed{background:var(--red);color:#fff}
+.st.claimed{border:2px solid var(--red);color:var(--red)}
+.st.investigating{background:var(--soft);color:var(--mute)}
+.st.denied{border:2px solid var(--mute);color:var(--mute);text-decoration:line-through}
+.empty{padding:24px 0;color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}.stack td.o{display:block}.stack td.o::before{content:none}}
+</style>
+<section class="band" id="list">
+  <div class="wrap">
+    <h2>All incidents</h2>
+    <p class="lead">Every Australian organisation named in a cyber incident in the past 12 months, newest first, with a link to the original report.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search organisations, gangs or details" aria-label="Search incidents">
+      <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by status">
+      <button type="button" data-s="" aria-pressed="true">All</button>
+      <button type="button" data-s="Confirmed" aria-pressed="false">Confirmed</button>
+      <button type="button" data-s="Claimed" aria-pressed="false">Claimed</button>
+      <button type="button" data-s="Investigating" aria-pressed="false">Investigating</button>
+    </div>
+    <p class="count" id="count" style="margin-top:12px"></p>
+    <div class="tbl"><table class="inc stack"><thead><tr><th>Disclosed</th><th>Organisation</th><th>Attack</th><th>Scale</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Loading incidents…</td></tr></tbody></table></div>
+  </div>
+</section>
+
+</main>
+
+<main data-view="family" hidden>
+<style>
+.fhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;align-items:start;padding-top:28px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{font-size:15px;font-weight:600;text-decoration:none;border:2px solid var(--ink);padding:9px 14px;min-height:44px;display:inline-flex;align-items:center;background:var(--bg)}
+.jump a:hover{background:var(--ink);color:var(--bg)}
+.three{margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.three ol{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:14px}
+.three li{counter-increment:t;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px;font-size:16px;color:var(--mute)}
+.three li::before{content:counter(t);font-stretch:62%;font-weight:900;font-size:40px;line-height:.9;color:var(--red)}
+.three li b{color:var(--ink)}
+.ladder{background:var(--bg);border:2px solid var(--ink);padding:18px 20px 14px}
+.ladder h3{margin:0 0 10px}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line);align-items:start}
+.lrow b{display:block;font-size:16px}
+.lrow span:not(.lv){display:block;font-size:14.5px;color:var(--mute);line-height:1.45}
+.lv{display:inline-flex;gap:3px;padding-top:5px}
+.lv i{width:10px;height:14px;background:var(--soft);display:block}
+.l1 i:nth-child(-n+1),.l2 i:nth-child(-n+2){background:var(--ink)}
+.l3 i{background:var(--red)}
+.lkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mute);margin:8px 0 0;border-top:1px solid var(--line);padding-top:10px}
+.lkey .lv{padding-top:0;margin-left:6px}
+.lkey .lv:first-child{margin-left:0}
+@media(max-width:860px){.fhero{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<style>
+.calm .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}
+.check{border:2px solid var(--ink);padding:18px 20px}
+.check h3{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.check h3 small{font-size:14px;font-weight:600;color:var(--mute)}
+.cbar{height:8px;background:var(--soft);margin:0 0 8px}
+.cbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.check label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:16px;cursor:pointer;min-height:44px;align-items:start}
+.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ok)}
+.check input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--ok)}
+.check .foot2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px}
+.check button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.check.done .cdone{display:block}
+.cdone{display:none;background:color-mix(in srgb,var(--ok) 14%,var(--bg));border-left:4px solid var(--ok);padding:10px 12px;margin:10px 0 0;font-size:15px}
+.tips{display:grid;gap:22px}
+.tips div{border-top:2px solid var(--ink);padding-top:10px}
+.tips h3{margin-bottom:4px}
+.tips p{margin:0;font-size:16px;color:var(--mute)}
+.tips p b{color:var(--ink)}
+@media(max-width:820px){.calm .grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band calm" id="family-calm">
+  <div class="wrap">
+    <h2>Don't panic: what a breach notice really means</h2>
+    <p class="lead">Being in a breach doesn't mean you've lost money or that someone has your identity. It means scammers may have details that make their messages more convincing. A few calm steps take away most of the risk.</p>
+    <div class="grid2">
+      <div class="check" id="checklist">
+        <h3>When a breach notice arrives <small id="c-count">0 of 7 done</small></h3>
+        <div class="cbar"><i id="c-bar"></i></div>
+        <label><input type="checkbox" id="c1"><span>Read the notice on the company's own website, not through a link in a message.</span></label>
+        <label><input type="checkbox" id="c2"><span>Find out exactly what was leaked, then check it against the table above.</span></label>
+        <label><input type="checkbox" id="c3"><span>Change that account's password, and anywhere else you used the same one.</span></label>
+        <label><input type="checkbox" id="c4"><span>Turn on two-step login for your email first, then your banking.</span></label>
+        <label><input type="checkbox" id="c5"><span>Tell your family to expect scam messages mentioning the company.</span></label>
+        <label><input type="checkbox" id="c6"><span>Turn on bank alerts and check your statements for the next few months.</span></label>
+        <label><input type="checkbox" id="c7"><span>If ID documents leaked, call IDCARE on 1800 595 160 and ask for a credit ban.</span></label>
+        <p class="cdone">Done. You've covered the steps that matter. Now get on with your day, and stay alert for scams.</p>
+        <div class="foot2"><span>Your ticks are saved on this device only.</span><button type="button" id="c-reset">Start again</button></div>
+      </div>
+      <div class="tips">
+        <div><h3>Panic is what scammers want</h3><p>Fake "urgent" messages work because people act before thinking. <b>Feeling rushed is the warning sign.</b></p></div>
+        <div><h3>Use the 10-minute rule</h3><p>Nothing genuine needs you to act within minutes. <b>Hang up, wait ten minutes, then call the official number yourself.</b> A real bank or company won't mind.</p></div>
+        <div><h3>Banks can help with fraud</h3><p>If money goes missing, <b>tell your bank straight away.</b> Banks investigate unauthorised transactions, and acting quickly gives you the best chance of getting money back.</p></div>
+        <div><h3>Check once, not constantly</h3><p>Look at the company's official update page once a day instead of following every headline. New details rarely change what you need to do.</p></div>
+        <div><h3>It's OK to feel shaken</h3><p>If worry is getting on top of you, talk to someone. <b>Beyond Blue: 1300 22 4636.</b> If you've lost money and are struggling, the free <b>National Debt Helpline: 1800 007 007.</b></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.plan{background:var(--steel)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:20px}
+.pcard{background:var(--bg);border-top:4px solid var(--ink);padding:16px 18px}
+.pcard p{margin:0;font-size:15.5px;color:var(--mute)}
+.pcard.key{border-top-color:var(--red)}
+</style>
+<section class="band plan" id="family-plan">
+  <div class="wrap">
+    <h2>A simple safety plan for your household</h2>
+    <p class="lead" style="color:var(--ink)">Twenty minutes around the kitchen table protects everyone. Start with the family code word, it stops the most common family scam.</p>
+    <div class="pgrid">
+      <div class="pcard key"><h3>Pick a family code word</h3><p>"Hi Mum, I've lost my phone, can you send money?" is one of Australia's most common scams, and fake voices are getting convincing. Agree a word in person. Anyone asking for money has to say it.</p></div>
+      <div class="pcard"><h3>Protect email first</h3><p>Your email resets every other password. Give it a strong, unique password and two-step login before anything else.</p></div>
+      <div class="pcard"><h3>Use a password manager</h3><p>One strong master password, a different password for every site. Most offer family plans so parents can help kids and older relatives.</p></div>
+      <div class="pcard"><h3>Keep devices updated</h3><p>Turn on automatic updates for phones, tablets, laptops and the home router. Updates fix the holes attackers use.</p></div>
+      <div class="pcard"><h3>Make "is this a scam?" normal</h3><p>Agree that anyone can forward a suspicious message to the family chat before acting on it. Nobody gets teased for asking.</p></div>
+      <div class="pcard"><h3>Look out for older relatives</h3><p>Scammers often target older Australians. Set up the code word with grandparents too, and ask their bank about alerts and extra checks on large payments.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kids .ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 32px;margin-bottom:36px}
+.age{border-top:2px solid var(--ink);padding-top:12px}
+.age .tag{display:inline-block;font-size:14px;font-weight:800;background:var(--ink);color:var(--bg);padding:3px 10px;margin-bottom:10px}
+.age ul,.kbox ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.age li,.kbox li{position:relative;padding-left:20px;font-size:15.5px;color:var(--mute)}
+.age li::before,.kbox li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:3px;background:var(--ink)}
+.age li b,.kbox li b{color:var(--ink)}
+.kboxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.kbox{background:var(--soft);padding:20px 22px}
+.kbox.urgent{background:var(--bg);border:2px solid var(--red)}
+.kbox.urgent li::before{background:var(--red)}
+.kbox p{margin:0 0 12px;font-size:15.5px}
+.kids-help{margin-top:24px;font-size:16px}
+</style>
+<section class="band kids" id="family-kids">
+  <div class="wrap">
+    <h2>Keeping kids safe online</h2>
+    <p class="lead">Children's details leak too, often through schools and apps, and kids are targeted by scams built for them. What matters changes with age.</p>
+    <div class="ages">
+      <div class="age"><span class="tag">Under 8</span>
+        <ul>
+          <li><b>Set up devices yourself</b> with the built-in family controls (Screen Time on Apple, Family Link on Android).</li>
+          <li><b>Turn off in-app purchases</b> or require your approval for every one.</li>
+          <li><b>Teach one rule:</b> if something online asks for a name, password or photo, come and get a grown-up.</li>
+          <li><b>Keep screens in shared spaces</b> so asking for help is easy.</li>
+        </ul>
+      </div>
+      <div class="age"><span class="tag">8 to 12</span>
+        <ul>
+          <li><b>"Free Robux" and "free V-Bucks" are scams.</b> Explain that any offer of free game money is a trick to steal their account or your card.</li>
+          <li><b>Passwords and codes stay secret,</b> even from friends. Only parents help.</li>
+          <li><b>Check chat settings</b> in games so only real-life friends can message them.</li>
+          <li><b>Avoid oversharing in posts:</b> school uniform, full name and location together make a child easy to find.</li>
+        </ul>
+      </div>
+      <div class="age"><span class="tag">13 to 17</span>
+        <ul>
+          <li><b>Keep accounts private</b> and location sharing off for apps that don't need it.</li>
+          <li><b>Talk about fake profiles.</b> Someone their age with perfect photos who moves fast to private chat may not be who they say.</li>
+          <li><b>Never send codes or ID</b> to "verify" an account, win a prize or get a job.</li>
+          <li><b>Make a deal:</b> if anything goes wrong online, they can tell you and won't lose their phone for it. Fear of punishment is why kids stay silent.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="kboxes">
+      <div class="kbox urgent" id="family-sextortion">
+        <h3>If someone threatens your child with images</h3>
+        <p>This is called sexual extortion, or sextortion, and it targets teenagers, often boys. Criminals pretend to be a young person, get an image, then demand money. Make sure your child knows they won't be in trouble for telling you.</p>
+        <ul>
+          <li><b>Don't pay</b> and stop all contact. Paying usually leads to more demands.</li>
+          <li><b>Keep the evidence:</b> screenshots of messages, usernames and links. Then block the account.</li>
+          <li><b>Report it</b> to the Australian Centre to Counter Child Exploitation at accce.gov.au/report.</li>
+          <li><b>If an image was shared,</b> report it at esafety.gov.au/report to have it taken down.</li>
+          <li><b>In immediate danger,</b> call 000.</li>
+        </ul>
+      </div>
+      <div class="kbox">
+        <h3>Under 16 and social media</h3>
+        <p>Since 10 December 2025, platforms including Instagram, TikTok, Snapchat, YouTube and Facebook must take reasonable steps to stop Australians under 16 having accounts. It's a delay, not a punishment: there are no fines for kids or parents.</p>
+        <ul>
+          <li><b>Watch for scams</b> offering fake ID or "age-verified" accounts for sale.</li>
+          <li><b>Games and messaging apps</b> may still be open to them, so the advice on this page still applies.</li>
+        </ul>
+      </div>
+      <div class="kbox">
+        <h3>If your child's school data leaks</h3>
+        <ul>
+          <li><b>Change their school account password</b> and any app that used the same one.</li>
+          <li><b>Warn them about messages</b> that mention their school, teacher or class. That detail doesn't make a message real.</li>
+          <li><b>Kids rarely have credit files,</b> so identity misuse can go unnoticed. If ID details leaked, IDCARE can advise on 1800 595 160.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="kids-help">Kids and teens can talk to <b>Kids Helpline</b> any time, free: <b>1800 55 1800</b>.</p>
+  </div>
+</section>
+
+<section class="band" id="family-quiz" style="background:var(--steel)">
+  <div class="wrap">
+    <h2>Scam or legit? Test the family</h2>
+    <p class="lead" style="color:var(--ink)">Try these together. Each one is based on scams Australians receive after big breaches.</p>
+    <div class="quiz">
+      <details><summary><small>SMS from "Woolworths"</small>Due to a recent security incident your Everyday Rewards points will expire. Verify now: woolies-rewards-au.com</summary><p><span class="verdict">Scam</span>It plays on real news, adds urgency and uses a look-alike web address. Open the official app instead.</p></details>
+      <details><summary><small>Phone call from "your bank"</small>"This is the fraud team. Read out the code we just texted you so we can block a suspicious payment."</summary><p><span class="verdict">Scam</span>That code approves the payment. A bank will never ask for it. Hang up and call the number on your card.</p></details>
+      <details><summary><small>WhatsApp from a new number</small>"Hi Mum, I dropped my phone, this is my new number. Can you pay a bill for me? I'll pay you back tonight."</summary><p><span class="verdict">Scam</span>The classic "Hi Mum" scam. Call your child on their old number, or ask for the family code word.</p></details>
+      <details><summary><small>Email from a store you use</small>"We had a breach, here's what was affected. We'll never ask for your password. Questions? Call the number on our website." No login links.</summary><p><span class="verdict ok">Likely legit</span>It explains, asks for nothing and points to official channels. Still confirm on the company's own site.</p></details>
+      <details><summary><small>In-game chat</small>"Want 10,000 free Robux? Just log in here with your account so I can send them."</summary><p><span class="verdict">Scam</span>Free game currency offers steal accounts. Nobody can give you free Robux or V-Bucks.</p></details>
+      <details><summary><small>SMS from an unknown number</small>"You're owed $350 compensation from the Origin data breach. Pay the $4.95 processing fee to release it."</summary><p><span class="verdict">Scam</span>Real compensation never costs a fee. The goal is your card details.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+/* quiz */
+.quiz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.quiz details{background:var(--soft);padding:16px 18px;border-left:4px solid var(--ink)}
+.quiz details[open]{border-left-color:var(--red)}
+.quiz summary{cursor:pointer;list-style:none;font-size:16px;min-height:44px}
+.quiz summary::-webkit-details-marker{display:none}
+.quiz summary small{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.quiz summary::after{content:"Tap to reveal";display:block;margin-top:10px;font-size:14px;font-weight:700;color:var(--red)}
+.quiz details[open] summary::after{content:none}
+.quiz p{margin:12px 0 0;font-size:15px;color:var(--mute)}
+.verdict{font-weight:800;padding:2px 8px;margin-right:6px;color:#fff;background:var(--red)}
+.verdict.ok{background:var(--ok)}
+.help table{width:100%;border-collapse:collapse;font-size:16px}
+.help th{text-align:left;font-size:14px;color:var(--mute);font-weight:700;padding:10px 12px 8px 0;border-bottom:2px solid var(--ink)}
+.help td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.help td:last-child{font-weight:700;white-space:nowrap}
+.help td:first-child{font-weight:600}
+.help small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+@media(max-width:600px){.help td:last-child{white-space:normal}}
+</style>
+<section class="band help" id="family-help">
+  <div class="wrap">
+    <h2>Who to call</h2>
+    <p class="lead">Free Australian services. Save the ones you might need in your phone now, so you're not searching in a hurry later.</p>
+    <div style="overflow-x:auto"><table class="stack">
+      <thead><tr><th>If you need to</th><th>Contact</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Need">Report an emergency or immediate danger</td><td data-l="Contact">Police, fire, ambulance</td><td data-l="How">000</td></tr>
+        <tr><td data-l="Need">Report a crime that isn't urgent</td><td data-l="Contact">Police Assistance Line</td><td data-l="How">131 444</td></tr>
+        <tr><td data-l="Need">Get help with stolen identity or leaked ID</td><td data-l="Contact">IDCARE<small>National identity and cyber support</small></td><td data-l="How">1800 595 160</td></tr>
+        <tr><td data-l="Need">Report cybercrime or get cyber advice</td><td data-l="Contact">Australian Cyber Security Hotline<small>ReportCyber at cyber.gov.au</small></td><td data-l="How">1300 292 371</td></tr>
+        <tr><td data-l="Need">Report a scam</td><td data-l="Contact">Scamwatch</td><td data-l="How">scamwatch.gov.au</td></tr>
+        <tr><td data-l="Need">Remove harmful content or images</td><td data-l="Contact">eSafety Commissioner</td><td data-l="How">esafety.gov.au/report</td></tr>
+        <tr><td data-l="Need">Report a child being exploited or blackmailed</td><td data-l="Contact">Australian Centre to Counter Child Exploitation</td><td data-l="How">accce.gov.au/report</td></tr>
+        <tr><td data-l="Need">Support for a child or teen</td><td data-l="Contact">Kids Helpline</td><td data-l="How">1800 55 1800</td></tr>
+        <tr><td data-l="Need">Talk to someone about worry or stress</td><td data-l="Contact">Beyond Blue</td><td data-l="How">1300 22 4636</td></tr>
+        <tr><td data-l="Need">Help with money problems after a scam</td><td data-l="Contact">National Debt Helpline</td><td data-l="How">1800 007 007</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{background:var(--steel);border-top:2px solid var(--ink)}
+.foot .cols{gap:24px 48px}
+.foot p{font-size:15px;color:var(--mute);margin:0 0 10px;max-width:62ch}
+.foot .brand{margin-bottom:12px}
+.foot b{color:var(--ink)}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.mail a{font-size:18px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.ig-btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--ink);color:var(--bg)!important;font-weight:700;text-decoration:none}
+.ig-btn:hover{background:var(--red)}
+.mail button{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 14px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+</style>
+<footer class="band foot" id="about">
+  <div class="wrap cols">
+    <div>
+      <a class="brand" href="#top"><i></i>Breach Watch</a>
+      <p>An independent tracker of publicly reported cyber incidents affecting Australian organisations. Not an official register, and not affiliated with any organisation listed.</p>
+      <p id="foot-checked"></p>
+    </div>
+    <div>
+      <h3>How this works</h3>
+      <p>An automated check searches the news every 4 hours. It adds incidents disclosed by organisations, reported by media or claimed by hacking groups, and updates entries when facts change. Each entry links to its source.</p>
+      <p>Confirmed means the organisation acknowledged an incident. Claimed means only the attackers say so. Investigating means no data loss is confirmed yet. Denied means the organisation said a claimed breach didn't happen.</p>
+      <p>Exposure totals add up published figures only, which are often record counts rather than unique people. Many large incidents have no public count, so the true total is higher.</p>
+    </div>
+    <div id="contact">
+      <h3>Contact us</h3>
+      <p class="mail"><a href="mailto:breachwatchau@gmail.com">breachwatchau@gmail.com</a><button type="button" id="copy-mail">Copy</button></p>
+      <p><a class="ig-link ig-btn" href="#contact" hidden target="_blank" rel="noopener">Follow us on Instagram ↗</a></p>
+      <p><b>Corrections.</b> Represent an organisation listed here and think an entry is wrong? Email us with a source and we'll review it.</p>
+      <p><b>Tips.</b> Spotted a breach we've missed? Send us the link to the report.</p>
+      <p><b>Stay safe.</b> Please don't send us leaked files, passwords or personal details. We will never ask for them, and we never message people asking for information or payment.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ymd = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmtDate = s => ymd(s).toLocaleDateString('en-AU', {day: 'numeric', month: 'short', year: 'numeric'});
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n.toLocaleString('en-AU');
+const sKey = s => String(s || '').toLowerCase();
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let ALL = [], filt = {q: '', sector: '', status: ''};
+
+function bars(el, rows, fmt) {
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  el.innerHTML = rows.map((r, i) => `<div class="bar${i === 0 ? ' lead1' : ''}"><b>${esc(r[0])}</b><span>${esc(fmt ? fmt(r[1]) : r[1])}</span><div class="track"><i style="width:${(r[1] / max * 100).toFixed(1)}%"></i></div></div>`).join('');
+}
+function tally(key) {
+  const m = new Map();
+  for (const r of ALL) m.set(r[key], (m.get(r[key]) || 0) + 1);
+  return [...m].sort((a, b) => b[1] - a[1]);
+}
+
+const svg = $('bsvg'), box = $('board'), tip = $('tip');
+let months = [];
+function drawBoard() {
+  if (!ALL.length || box.clientWidth < 50) return;
+  const W = box.clientWidth, H = box.clientHeight, bottom = 26, top = 18;
+  const n = months.length, colW = W / n;
+  const maxC = Math.max(1, ...months.map(m => m.items.length));
+  const gap = 3;
+  let per = 1, s = 0;
+  for (const p of [1, 2, 3]) {
+    const sp = Math.min(44, (colW - 8) / p - gap, (H - bottom - top - 14) / Math.ceil(maxC / p) - gap);
+    if (sp > s + 0.5) { s = sp; per = p; }
+  }
+  s = Math.max(6, s);
+  const narrow = W < 520;
+  let out = '';
+  months.forEach((m, ci) => {
+    const x0 = ci * colW + (colW - (per * (s + gap) - gap)) / 2;
+    m.items.forEach((r, k) => {
+      const x = x0 + (k % per) * (s + gap), y = H - bottom - (Math.floor(k / per) + 1) * (s + gap);
+      const st = sKey(r.status);
+      const fill = st === 'confirmed' ? 'var(--red)' : st === 'investigating' ? 'var(--mute)' : 'var(--bg)';
+      const stroke = st === 'claimed' ? 'var(--red)' : st === 'denied' ? 'var(--mute)' : 'none';
+      out += `<rect data-i="${r._i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(stroke === 'none' ? s : s - 2).toFixed(1)}" height="${(stroke === 'none' ? s : s - 2).toFixed(1)}" ${stroke === 'none' ? '' : `transform="translate(1 1)"`} fill="${fill}" stroke="${stroke}" stroke-width="2" style="cursor:pointer"></rect>`;
+    });
+    if (m.items.length) out += `<text x="${(ci * colW + colW / 2).toFixed(1)}" y="${(H - bottom - Math.ceil(m.items.length / per) * (s + gap) - 6).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${m.items.length}</text>`;
+    if (!narrow || ci % 2 === 0 || ci === n - 1) out += `<text x="${(ci * colW + colW / 2).toFixed(1)}" y="${H - 6}" text-anchor="middle" font-size="13" fill="var(--mute)">${narrow ? MON[m.mo][0] + MON[m.mo][1] + MON[m.mo][2] : MON[m.mo] + (m.mo === 0 || ci === 0 ? " '" + String(m.y).slice(2) : '')}</text>`;
+  });
+  out += `<line x1="0" x2="${W}" y1="${H - bottom + 1}" y2="${H - bottom + 1}" stroke="var(--ink)" stroke-width="2"></line>`;
+  svg.innerHTML = out;
+}
+function showTip(ev) {
+  const t = ev.target.closest('rect[data-i]');
+  if (!t) { tip.hidden = true; return; }
+  const r = ALL[+t.dataset.i], b = box.getBoundingClientRect();
+  tip.innerHTML = `<b>${esc(r.organisation)}</b>${esc(fmtDate(r.date))} · ${esc(r.status)}<br>${esc(r.scale_note)}`;
+  tip.hidden = false;
+  const x = ev.clientX - b.left, y = ev.clientY - b.top;
+  tip.style.left = Math.max(0, Math.min(x - 120, b.width - 244)) + 'px';
+  tip.style.top = Math.max(0, y - tip.offsetHeight - 14) + 'px';
+}
+box.addEventListener('pointermove', showTip);
+box.addEventListener('pointerdown', showTip);
+box.addEventListener('pointerleave', () => { tip.hidden = true; });
+const boardObserver = new ResizeObserver(drawBoard);
+boardObserver.observe(box);
+
+function renderRows() {
+  const q = filt.q.trim().toLowerCase();
+  const list = ALL.filter(r => (!filt.sector || r.sector === filt.sector) && (!filt.status || r.status === filt.status) &&
+    (!q || [r.organisation, r.what_happened, r.threat_actor, r.attack_type].join(' ').toLowerCase().includes(q)));
+  $('count').textContent = `Showing ${list.length} of ${ALL.length} incidents`;
+  $('rows').innerHTML = list.length ? list.map(r => {
+    const link = /^https?:\/\//.test(r.source_url || '') ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source)} ↗</a>` : esc(r.source);
+    const actor = r.threat_actor && !/^(Not named|None|Insider)$/.test(r.threat_actor) ? `<small>${esc(r.threat_actor)}</small>` : '';
+    return `<tr><td class="d" data-l="Disclosed">${esc(fmtDate(r.date))}</td><td class="o"><b>${esc(r.organisation)}</b><span>${esc(r.sector)} · ${esc(r.what_happened)} ${link}</span></td><td class="t" data-l="Attack">${esc(r.attack_type)}${actor}</td><td data-l="Scale">${esc(r.scale_note)}</td><td data-l="Status"><span class="st ${esc(sKey(r.status))}">${esc(r.status)}</span></td></tr>`;
+  }).join('') : '<tr><td colspan="5" class="empty">No incidents match these filters.</td></tr>';
+}
+$('q').addEventListener('input', e => { filt.q = e.target.value; renderRows(); });
+$('sector').addEventListener('change', e => { filt.sector = e.target.value; renderRows(); });
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filt.status = b.dataset.s;
+  for (const x of $('chips').querySelectorAll('button')) x.setAttribute('aria-pressed', String(x === b));
+  renderRows();
+});
+
+function render(d) {
+  ALL = (d.incidents || []).slice().sort((a, b) => b.date.localeCompare(a.date)).map((r, i) => ({...r, _i: i}));
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const days = r => Math.round((today - ymd(r.date)) / 86400000);
+  const known = ALL.filter(r => typeof r.people_affected === 'number');
+  const biggest = known.slice().sort((a, b) => b.people_affected - a.people_affected);
+  const total = known.reduce((s, r) => s + r.people_affected, 0);
+  $('h-n').textContent = ALL.length;
+  if (biggest[0]) { const p = biggest[0].people_affected, amt = p >= 1e6 ? `about ${(p / 1e6).toFixed(p >= 1e7 ? 0 : 1)} million` : p.toLocaleString('en-AU'); $('h-sum').textContent = `The largest is ${biggest[0].organisation}, with ${amt} customer records exposed. ${ALL.filter(r => r.status === 'Claimed').length} entries are hackers' claims the organisation hasn't confirmed.`; }
+  if (d.updated) { const u = new Date(d.updated); const txt = `Last checked ${u.toLocaleString('en-AU', {day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit'})}, and every 4 hours`; $('h-checked').textContent = txt; $('foot-checked').textContent = txt + '.'; }
+  $('f-people').textContent = short(total);
+  $('f-30').textContent = ALL.filter(r => days(r) <= 30).length;
+  $('f-days').textContent = ALL.length ? Math.max(0, days(ALL[0])) : '—';
+  $('f-ransom').textContent = ALL.filter(r => r.attack_type === 'Ransomware & extortion').length;
+
+  const keys = [...new Set(ALL.map(r => r.date.slice(0, 7)))].sort();
+  months = [];
+  if (keys.length) {
+    let [y, m] = keys[0].split('-').map(Number); const [ey, em] = keys[keys.length - 1].split('-').map(Number);
+    while (y < ey || (y === ey && m <= em)) {
+      const k = `${y}-${String(m).padStart(2, '0')}`;
+      months.push({y, mo: m - 1, items: ALL.filter(r => r.date.startsWith(k)).sort((a, b) => a.date.localeCompare(b.date))});
+      m++; if (m > 12) { m = 1; y++; }
+    }
+  }
+  drawBoard();
+
+  bars($('b-big'), biggest.slice(0, 7).map(r => [r.organisation, r.people_affected]), short);
+  const types = tally('attack_type'); bars($('b-type'), types);
+  bars($('b-sector'), tally('sector'));
+  if (types[0]) $('t-title').textContent = `${types[0][0].split(' /')[0]} and ${(types[1] || types[0])[0].split(' &')[0].toLowerCase()} drive most incidents`;
+
+  const o = d.oaic || [], main = o.find(r => /Notifications/.test(r.metric));
+  if (main) $('o-n').textContent = main.h1_2026.toLocaleString('en-AU');
+  $('o-rows').innerHTML = o.map(r => `<tr><td>${esc(r.metric)}</td><td>${esc((r.h2_2025 ?? '—').toLocaleString('en-AU'))}</td><td class="${r.h1_2026 > r.h2_2025 ? 'up' : ''}">${esc((r.h1_2026 ?? '—').toLocaleString('en-AU'))}</td></tr>`).join('');
+
+  const sel = $('sector');
+  for (const [s] of tally('sector').sort((a, b) => a[0].localeCompare(b[0]))) sel.add(new Option(s, s));
+  renderRows();
+}
+
+const views = [...document.querySelectorAll('[data-view]')];
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const fam = h === 'family' || h.startsWith('family-');
+  for (const v of views) v.hidden = (v.dataset.view === 'family') !== fam;
+  document.title = fam ? 'Family safety guide · Breach Watch Australia' : 'Breach Watch Australia';
+  const el = h && h !== 'family' && h !== 'top' ? document.getElementById(h) : null;
+  if (el) requestAnimationFrame(() => el.scrollIntoView()); else window.scrollTo(0, 0);
+  if (!fam) requestAnimationFrame(drawBoard);
+}
+window.addEventListener('hashchange', route);
+route();
+
+const cboxes = [...document.querySelectorAll('#checklist input[type=checkbox]')];
+let cstate = {};
+try { cstate = JSON.parse(localStorage.getItem('bw-check') || '{}') || {}; } catch (e) { cstate = {}; }
+function cupdate() {
+  const n = cboxes.filter(b => b.checked).length;
+  $('c-count').textContent = `${n} of ${cboxes.length} done`;
+  $('c-bar').style.width = (n / cboxes.length * 100) + '%';
+  $('checklist').classList.toggle('done', n === cboxes.length);
+}
+function csave() { try { localStorage.setItem('bw-check', JSON.stringify(cstate)); } catch (e) {} }
+for (const b of cboxes) {
+  b.checked = !!cstate[b.id];
+  b.addEventListener('change', () => { cstate[b.id] = b.checked; csave(); cupdate(); });
+}
+$('c-reset').addEventListener('click', () => { for (const b of cboxes) b.checked = false; cstate = {}; csave(); cupdate(); });
+cupdate();
+
+$('copy-mail').addEventListener('click', e => {
+  const b = e.currentTarget;
+  Promise.resolve().then(() => navigator.clipboard.writeText('breachwatchau@gmail.com')).then(() => { b.textContent = 'Copied'; }, () => { b.textContent = 'Copy failed'; }).finally(() => setTimeout(() => { b.textContent = 'Copy'; }, 2000));
+});
+
+{
+  const ig = (document.querySelector('meta[name=bw-instagram]')?.content || '').trim();
+  if (/^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._]+\/?$/.test(ig)) {
+    for (const a of document.querySelectorAll('.ig-link')) { a.href = ig; a.hidden = false; }
+  }
+}
+
+fetch('data.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(render).catch(() => {
+  $('h-sum').textContent = "The incident data couldn't load. Try refreshing the page.";
+  $('rows').innerHTML = '<tr><td colspan="5" class="empty">The incident data couldn\'t load. Try refreshing the page.</td></tr>';
+});
+}
+</script>
+</body>
+</html>
