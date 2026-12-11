@@ -80,7 +80,7 @@ h1 .n{font-stretch:62%;font-weight:900;font-size:1.25em;letter-spacing:-.03em}
   <div class="wrap">
     <nav class="nav">
       <a class="brand" href="#top"><i></i>Breach Watch</a>
-      <div class="links"><a href="#top">Tracker</a><a href="#list">All incidents</a><a href="#family">Family safety guide</a><a href="#contact">Contact</a><a class="ig-link" href="#contact" hidden target="_blank" rel="noopener">Instagram</a></div>
+      <div class="links"><a href="#top">Tracker</a><a href="#list">All incidents</a><a href="#family">Family safety guide</a><a href="#sources">Sources</a><a href="#contact">Contact</a><a class="ig-link" href="#contact" hidden target="_blank" rel="noopener">Instagram</a></div>
     </nav>
     <div data-view="home">
     <div class="hero">
@@ -250,16 +250,21 @@ table.inc{width:100%;border-collapse:collapse;font-size:15px}
 .st.claimed{border:2px solid var(--red);color:var(--red)}
 .st.investigating{background:var(--soft);color:var(--mute)}
 .st.denied{border:2px solid var(--mute);color:var(--mute);text-decoration:line-through}
+.inc .o span.tag,.tag{display:inline-block;margin-top:0;font-size:12px;font-weight:800;padding:1px 7px;margin:0 6px 4px 0;vertical-align:2px;white-space:nowrap}
+.inc .o span.tag.new,.tag.new{background:var(--red);color:#fff}
+.inc .o span.tag.upd,.tag.upd{background:var(--ink);color:var(--bg)}
+.inc .o .upd-note{display:block;color:var(--ink);font-size:14px;margin-top:6px;padding-left:10px;border-left:3px solid var(--ink)}
 .empty{padding:24px 0;color:var(--mute)}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px;flex:none}.stack td.o{display:block}.stack td.o::before{content:none}}
 </style>
 <section class="band" id="list">
   <div class="wrap">
     <h2>All incidents</h2>
-    <p class="lead">Every Australian organisation named in a cyber incident in the past 12 months, newest first, with a link to the original report.</p>
+    <p class="lead">Every Australian organisation named in a cyber incident in the past 12 months, with a link to the original report. Incidents with the most recent news are at the top.</p>
     <div class="tools">
       <input id="q" type="search" placeholder="Search organisations, gangs or details" aria-label="Search incidents">
       <select id="sector" aria-label="Sector"><option value="">All sectors</option></select>
+      <select id="sort" aria-label="Sort by"><option value="news">Latest news first</option><option value="date">Date first reported</option><option value="size">Most people affected</option></select>
     </div>
     <div class="chips" id="chips" role="group" aria-label="Filter by status">
       <button type="button" data-s="" aria-pressed="true">All</button>
@@ -268,7 +273,7 @@ table.inc{width:100%;border-collapse:collapse;font-size:15px}
       <button type="button" data-s="Investigating" aria-pressed="false">Investigating</button>
     </div>
     <p class="count" id="count" style="margin-top:12px"></p>
-    <div class="tbl"><table class="inc stack"><thead><tr><th>Disclosed</th><th>Organisation</th><th>Attack</th><th>Scale</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Loading incidents…</td></tr></tbody></table></div>
+    <div class="tbl"><table class="inc stack"><thead><tr><th>Reported</th><th>Organisation</th><th>Attack</th><th>Scale</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">Loading incidents…</td></tr></tbody></table></div>
   </div>
 </section>
 
@@ -510,6 +515,39 @@ table.inc{width:100%;border-collapse:collapse;font-size:15px}
 </main>
 
 <style>
+.srcs .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.srcs ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.srcs li{position:relative;padding-left:22px;font-size:16px;color:var(--mute)}
+.srcs li::before{content:"";position:absolute;left:0;top:.7em;width:11px;height:3px;background:var(--ink)}
+.srcs li b{color:var(--ink)}
+.pubs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.pubs span{font-size:14px;font-weight:600;border:1px solid var(--line);padding:5px 10px;background:var(--bg)}
+.pubs span em{font-style:normal;color:var(--mute);font-weight:400;margin-left:4px}
+.srcs .fine{font-size:14px;color:var(--mute);margin:16px 0 0}
+@media(max-width:760px){.srcs .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band srcs" id="sources" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Where our information comes from</h2>
+    <p class="lead">Every entry links to the report it is based on, so you can check it yourself.</p>
+    <div class="grid">
+      <ul>
+        <li><b>Organisations' own statements:</b> breach notices, customer emails, company websites and ASX announcements.</li>
+        <li><b>Australian news and cyber security media:</b> including ABC News, Reuters, Cyber Daily, iTnews and SBS.</li>
+        <li><b>Government and regulators:</b> the Office of the Australian Information Commissioner (OAIC) and the Australian Signals Directorate (cyber.gov.au).</li>
+        <li><b>Hackers' claims, only as reported by others:</b> we never visit criminal leak sites or download stolen data. Claims appear here only when a news outlet or security researcher has reported them, and they are marked Claimed.</li>
+        <li><b>How it's kept current:</b> an automated check searches these sources every 4 hours, adds new incidents and updates entries when facts change.</li>
+      </ul>
+      <div>
+        <h3>Sources we cite most</h3>
+        <div class="pubs" id="pubs"></div>
+        <p class="fine">Breach Watch is an independent summary of public reporting, not an official register, and mistakes can happen. If you spot one, email breachwatchau@gmail.com with a source and we'll fix it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .foot{background:var(--steel);border-top:2px solid var(--ink)}
 .foot .cols{gap:24px 48px}
 .foot p{font-size:15px;color:var(--mute);margin:0 0 10px;max-width:62ch}
@@ -613,19 +651,29 @@ box.addEventListener('pointerleave', () => { tip.hidden = true; });
 const boardObserver = new ResizeObserver(drawBoard);
 boardObserver.observe(box);
 
+const newsDate = r => (r.last_update && r.last_update > r.date) ? r.last_update : r.date;
+const daysAgo = s => { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((t - ymd(s)) / 86400000); };
 function renderRows() {
   const q = filt.q.trim().toLowerCase();
   const list = ALL.filter(r => (!filt.sector || r.sector === filt.sector) && (!filt.status || r.status === filt.status) &&
     (!q || [r.organisation, r.what_happened, r.threat_actor, r.attack_type].join(' ').toLowerCase().includes(q)));
-  $('count').textContent = `Showing ${list.length} of ${ALL.length} incidents`;
+  const by = filt.sort || 'news';
+  list.sort(by === 'size' ? (a, b) => (b.people_affected || 0) - (a.people_affected || 0) || b.date.localeCompare(a.date)
+    : by === 'date' ? (a, b) => b.date.localeCompare(a.date)
+    : (a, b) => newsDate(b).localeCompare(newsDate(a)) || b.date.localeCompare(a.date));
+  $('count').textContent = `Showing ${list.length} of ${ALL.length} incidents, ${by === 'size' ? 'most people affected first' : by === 'date' ? 'newest first' : 'latest news first'}`;
   $('rows').innerHTML = list.length ? list.map(r => {
     const link = /^https?:\/\//.test(r.source_url || '') ? `<a href="${esc(r.source_url)}" target="_blank" rel="noopener">${esc(r.source)} ↗</a>` : esc(r.source);
     const actor = r.threat_actor && !/^(Not named|None|Insider)$/.test(r.threat_actor) ? `<small>${esc(r.threat_actor)}</small>` : '';
-    return `<tr><td class="d" data-l="Disclosed">${esc(fmtDate(r.date))}</td><td class="o"><b>${esc(r.organisation)}</b><span>${esc(r.sector)} · ${esc(r.what_happened)} ${link}</span></td><td class="t" data-l="Attack">${esc(r.attack_type)}${actor}</td><td data-l="Scale">${esc(r.scale_note)}</td><td data-l="Status"><span class="st ${esc(sKey(r.status))}">${esc(r.status)}</span></td></tr>`;
+    const updated = r.last_update && r.last_update > r.date;
+    const tags = (daysAgo(r.date) <= 2 ? '<span class="tag new">New</span>' : '') + (updated ? `<span class="tag upd">Updated ${esc(fmtDate(r.last_update).replace(/ \d{4}$/, ''))}</span>` : '');
+    const note = updated && r.update_note ? `<span class="upd-note">${esc(r.update_note)}</span>` : '';
+    return `<tr><td class="d" data-l="Reported">${esc(fmtDate(r.date))}</td><td class="o">${tags}<b>${esc(r.organisation)}</b><span>${esc(r.sector)} · ${esc(r.what_happened)} ${link}</span>${note}</td><td class="t" data-l="Attack">${esc(r.attack_type)}${actor}</td><td data-l="Scale">${esc(r.scale_note)}</td><td data-l="Status"><span class="st ${esc(sKey(r.status))}">${esc(r.status)}</span></td></tr>`;
   }).join('') : '<tr><td colspan="5" class="empty">No incidents match these filters.</td></tr>';
 }
 $('q').addEventListener('input', e => { filt.q = e.target.value; renderRows(); });
 $('sector').addEventListener('change', e => { filt.sector = e.target.value; renderRows(); });
+$('sort').addEventListener('change', e => { filt.sort = e.target.value; renderRows(); });
 $('chips').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   filt.status = b.dataset.s;
@@ -671,6 +719,9 @@ function render(d) {
 
   const sel = $('sector');
   for (const [s] of tally('sector').sort((a, b) => a[0].localeCompare(b[0]))) sel.add(new Option(s, s));
+  const pubs = new Map();
+  for (const r of ALL) if (r.source) pubs.set(r.source, (pubs.get(r.source) || 0) + 1);
+  $('pubs').innerHTML = [...pubs].sort((a, b) => b[1] - a[1]).slice(0, 14).map(([s, n]) => `<span>${esc(s)}<em>${n}</em></span>`).join('');
   renderRows();
 }
 
